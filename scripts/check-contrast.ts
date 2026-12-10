@@ -47,9 +47,10 @@ const PAIRS: Pair[] = [
     fg: 'cell-border',
     bg: 'surface',
     min: 3,
-    use: 'Board cell and control boundary on card',
+    use: 'Board cell, control boundary, switch when off, on card',
   },
   { fg: 'cell-border', bg: 'bg', min: 3, use: 'Control boundary on page' },
+  { fg: 'surface', bg: 'accent', min: 3, use: 'Switch thumb on accent track' },
   { fg: 'focus', bg: 'surface', min: 3, use: 'Focus ring on card' },
   { fg: 'focus', bg: 'bg', min: 3, use: 'Focus ring on page' },
 ];

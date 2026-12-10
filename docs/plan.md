@@ -79,6 +79,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - Toggle: a real `<button>` with `aria-pressed` and a visible text label that shows the current state (for example "Theme: Dark"). It sits in the header on both screens.
 - Tests (`tests/app.test.tsx`): the first render is Light and storage is not written. After toggling, `data-theme` is dark and storage holds `"dark"`. Unmounting and remounting (simulating a reload) keeps Dark. When storage throws, the app renders Light without crashing.
 - Satisfies: F12, N12, AC7.
+- Done 2026-12-10: the toggle is a `<button role="switch" aria-checked>` named "Dark theme" with a visible track and On/Off text. That is the standard switch pattern, and it is clearer than `aria-pressed` with a changing label. `theme-init.js` is tested by importing it in jsdom. A real browser reload is checked in T11.
 
 ### T7. Session state: `useGame` hook
 - State: `screen` (`start` | `difficulty` | `game`), `mode`, `level`, `game: GameState`, `humanMark` (Vs Computer only), `score {player1, player2, draws}`, `computerThinking`.

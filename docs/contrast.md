@@ -13,8 +13,9 @@ WCAG 2.x relative luminance. Thresholds: 4.5:1 for text, 3:1 for UI component bo
 | light | `--accent` #4f46e5 | `--bg` #f6f7fb | 5.87:1 | 4.5:1 | pass | Accent text on page |
 | light | `--accent` #4f46e5 | `--surface` #ffffff | 6.28:1 | 4.5:1 | pass | Accent text, win line on card |
 | light | `--on-accent` #ffffff | `--accent` #4f46e5 | 6.28:1 | 4.5:1 | pass | Button label on accent button |
-| light | `--cell-border` #7d8ba1 | `--surface` #ffffff | 3.45:1 | 3:1 | pass | Board cell and control boundary on card |
+| light | `--cell-border` #7d8ba1 | `--surface` #ffffff | 3.45:1 | 3:1 | pass | Board cell, control boundary, switch when off, on card |
 | light | `--cell-border` #7d8ba1 | `--bg` #f6f7fb | 3.22:1 | 3:1 | pass | Control boundary on page |
+| light | `--surface` #ffffff | `--accent` #4f46e5 | 6.28:1 | 3:1 | pass | Switch thumb on accent track |
 | light | `--focus` #4f46e5 | `--surface` #ffffff | 6.28:1 | 3:1 | pass | Focus ring on card |
 | light | `--focus` #4f46e5 | `--bg` #f6f7fb | 5.87:1 | 3:1 | pass | Focus ring on page |
 | dark | `--text` #e5e7eb | `--bg` #0b1020 | 15.29:1 | 4.5:1 | pass | Body text on page |
@@ -24,8 +25,9 @@ WCAG 2.x relative luminance. Thresholds: 4.5:1 for text, 3:1 for UI component bo
 | dark | `--accent` #818cf8 | `--bg` #0b1020 | 6.34:1 | 4.5:1 | pass | Accent text on page |
 | dark | `--accent` #818cf8 | `--surface` #151b2e | 5.73:1 | 4.5:1 | pass | Accent text, win line on card |
 | dark | `--on-accent` #0b1020 | `--accent` #818cf8 | 6.34:1 | 4.5:1 | pass | Button label on accent button |
-| dark | `--cell-border` #626e90 | `--surface` #151b2e | 3.38:1 | 3:1 | pass | Board cell and control boundary on card |
+| dark | `--cell-border` #626e90 | `--surface` #151b2e | 3.38:1 | 3:1 | pass | Board cell, control boundary, switch when off, on card |
 | dark | `--cell-border` #626e90 | `--bg` #0b1020 | 3.74:1 | 3:1 | pass | Control boundary on page |
+| dark | `--surface` #151b2e | `--accent` #818cf8 | 5.73:1 | 3:1 | pass | Switch thumb on accent track |
 | dark | `--focus` #818cf8 | `--surface` #151b2e | 5.73:1 | 3:1 | pass | Focus ring on card |
 | dark | `--focus` #818cf8 | `--bg` #0b1020 | 6.34:1 | 3:1 | pass | Focus ring on page |
 

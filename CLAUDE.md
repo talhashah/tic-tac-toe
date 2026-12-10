@@ -36,7 +36,7 @@ CI pins every action to a full commit SHA with the tag in a comment. Keep that f
 - Runtime dependencies are only `react` and `react-dom` (N10). Everything else is a dev dependency. Versions are exact (`.npmrc` has `save-exact=true`).
 - No network requests, third-party hosts, web fonts or analytics (N1, N9).
 - Colours only through the CSS custom properties in `src/styles.css` (N8, brand-style v2). Keep colour tokens as 6-digit hex. When you pair two tokens in a new way, add the pair to `PAIRS` in `scripts/check-contrast.ts`. `--border` is decorative; control boundaries use `--cell-border`. The one exception is `public/favicon.svg`, which can't read CSS variables and hard-codes the Light accent.
-- The only storage key is `ttt-theme`, written only when the user toggles the theme (N12).
+- The only storage key is `ttt-theme`, written only when the user toggles the theme (N12). Storage code lives in `src/theme.ts`. `public/theme-init.js` repeats the read logic so the theme applies before first paint; change both together. The build warns that `theme-init.js` "can't be bundled without type=module": that is expected, because it must stay a plain blocking script.
 - Tests live in `tests/`. Logic tests run in Node. UI tests start with `// @vitest-environment jsdom`.
 - Vite `base` is `/tic-tac-toe/` for GitHub Pages. Don't hard-code root-relative asset paths in code.
 
