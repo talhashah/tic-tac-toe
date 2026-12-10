@@ -135,7 +135,8 @@ jsdom cannot measure layout, see real network traffic, or check console errors i
 ### T12. Deploy workflow and first release
 - `.github/workflows/deploy.yml` (see section 2). The first deploy happens from `main` after the T11 PR merges.
 - README: add the live URL, how to run locally, and links to the docs.
-- Post-deploy check: open the live URL and run the T11 smoke suite against it once (with `BASE_URL` set to the live URL).
+- Post-deploy check: the `smoke` job in `deploy.yml` runs the T11 browser tests against the live URL (`E2E_BASE_URL`) after every deploy.
+- Done 2026-12-10: `ci.yml` no longer runs on push to `main`, because `deploy.yml` calls it on the merged commit.
 
 ### T13. Release review (Maintain hand-off)
 - Run each policy's review checklist against the final code and record the results in the PR.
