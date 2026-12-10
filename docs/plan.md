@@ -32,6 +32,12 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - `CLAUDE.md`: commands, layout, the "logic is framework-free" rule, the policies to load, and the recorded dependency versions.
 - `package.json` `dependencies`: only `react` and `react-dom`. Everything else goes in `devDependencies`.
 - Satisfies: N10 (runtime deps), N13 (enforced by lint), N14 (strict), N9 (no font imports in the template; remove the Vite demo CSS and assets).
+- Done 2026-12-10, notes:
+  - TypeScript is 6.0, not 7.0: typescript-eslint supports TypeScript < 6.1 only.
+  - `eslint-plugin-react` is dropped because it doesn't support ESLint 10; `no-restricted-syntax` rules cover `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `insertAdjacentHTML` and `new Function`.
+  - Vitest's per-file environment glob option no longer exists, so UI tests opt into jsdom with a `// @vitest-environment jsdom` comment.
+  - The `check:*` and `test:e2e` scripts are added in the tasks that create them (T2, T5, T11), so no script points at a missing file.
+  - Scaffold written by hand rather than with `npm create vite`, to avoid demo assets.
 
 ### T2. CI workflow (before any feature code, so every later PR is gated)
 - `.github/workflows/ci.yml` (details in section 2).

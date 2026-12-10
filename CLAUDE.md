@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+Tic-tac-toe in React + TypeScript, built as a vehicle for practising the AI-native SDLC. Read these before changing anything:
+
+- `docs/intent.md`: why this exists.
+- `docs/spec.md` (v4): requirements (F*, N*), acceptance criteria (AC*), and waivers. The spec wins over this file.
+- `docs/plan.md`: build tasks T0 to T13, in order, each mapped to its ACs.
+- Policy skills in `.claude/skills/` (`tech-stack`, `security-baseline`, `ux-standards`, `brand-style`). `policies/` holds the same files and is the source of truth: change both together and bump the version.
+
+## Commands
+
+Node is managed with nvm and pinned in `.nvmrc`. If `node` isn't found, run `source ~/.nvm/nvm.sh && nvm use`.
+
+| Command | What it does |
+|---------|--------------|
+| `npm ci` | Install exact versions from the lockfile |
+| `npm run dev` | Dev server |
+| `npm run typecheck` | CI gate 1: `tsc --noEmit` |
+| `npm run lint` | CI gate 2: ESLint (also run `npm run format:check`) |
+| `npm test` | CI gate 3: Vitest, once |
+| `npm run build` | CI gate 4: production build to `dist/` |
+| `npm run preview` | Serve `dist/` at `/tic-tac-toe/` |
+
+Run all four gates before opening a PR. `main` is protected: every change goes through a PR.
+
+## Rules that are easy to break
+
+- `src/logic/` is framework-free TypeScript: no React, no DOM, no `window`/`document`/`localStorage`. ESLint enforces this (spec N13).
+- React components render state and dispatch moves; they contain no game rules.
+- Never use `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `dangerouslySetInnerHTML`, `eval` or `new Function`. ESLint enforces this (N10, N11).
+- Runtime dependencies are only `react` and `react-dom` (N10). Everything else is a dev dependency. Versions are exact (`.npmrc` has `save-exact=true`).
+- No network requests, third-party hosts, web fonts or analytics (N1, N9).
+- Colours only through CSS custom properties (N8). The tokens arrive in task T5.
+- The only storage key is `ttt-theme`, written only when the user toggles the theme (N12).
+- Tests live in `tests/`. Logic tests run in Node. UI tests start with `// @vitest-environment jsdom`.
+- Vite `base` is `/tic-tac-toe/` for GitHub Pages. Don't hard-code root-relative asset paths in code.
+
+## Versions (current stable at project start, 2026-12-10)
+
+| Package | Version | Note |
+|---------|---------|------|
+| Node | 26 (LTS) | `.nvmrc`, `engines` |
+| npm | 11 | |
+| react, react-dom | 19.3.1 | runtime |
+| vite | 8.4.2 | |
+| @vitejs/plugin-react | 6.3.1 | |
+| typescript | 6.0.3 | **Not 7.x:** typescript-eslint 8.75 supports TypeScript < 6.1 only. Move to 7 when typescript-eslint does. |
+| vitest | 5.1.2 | |
+| jsdom | 31.1.0 | |
+| @testing-library/react / dom / user-event / jest-dom | 16.3.3 / 10.4.2 / 14.6.15 / 8.0.0 | |
+| eslint, @eslint/js | 10.16.0, 10.0.1 | |
+| typescript-eslint | 8.75.0 | `strictTypeChecked` |
+| eslint-plugin-react-hooks | 7.1.1 | |
+| eslint-config-prettier, prettier | 10.2.0, 3.10.2 | |
+| globals, @types/* | see `package.json` | |
+
+`eslint-plugin-react` is intentionally absent: its latest release doesn't support ESLint 10. Its `no-danger` check is covered by a `no-restricted-syntax` rule in `eslint.config.js`.
+Playwright is added in task T11.
