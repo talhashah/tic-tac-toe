@@ -114,6 +114,12 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 ### T10. Responsive layout and touch targets
 - Mobile-first CSS. The card width is `min(100%, …)`. Board cells use `aspect-ratio: 1` with a minimum of 44px. All controls have `min-block-size` and `min-inline-size` of 44px.
 - Satisfies: N6, AC10 (verified in T11).
+- Done 2026-12-10: measured in Chromium (Playwright run from a scratch folder, not committed) at 360×740 and 1280×800, in both themes, on start, difficulty, thinking, mid-game, dialog and won screens. There is no horizontal scroll anywhere and every button is at least 44×44, so the base layout already passed. Screenshots showed visual problems, which are fixed here:
+  - the header wrapped, so the title is 20px on narrow screens and 28px from 30rem;
+  - scoreboard numbers didn't line up;
+  - the controls stacked unevenly, so they are now two equal columns;
+  - the board jumped when the status wrapped to two lines, so the status now reserves that height.
+  Card padding is also tighter on narrow screens. T11 turns these checks into committed tests.
 
 ### T11. Browser tests with Playwright
 jsdom cannot measure layout, see real network traffic, or check console errors in a real build. Add Playwright (`@playwright/test`) as a **dev** dependency, Chromium only, running against `vite preview` of the production build (via Playwright's `webServer` config). Record its version in `CLAUDE.md`. Tests live in `e2e/`, separate from Vitest's `tests/`, and Vitest is configured to ignore `e2e/`:

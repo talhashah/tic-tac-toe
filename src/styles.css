@@ -99,7 +99,7 @@ body {
 
 .app-title {
   margin: 0;
-  font-size: var(--font-xl);
+  font-size: var(--font-lg);
   line-height: 1.2;
 }
 
@@ -116,7 +116,7 @@ body {
 }
 
 .card {
-  padding: var(--space-3);
+  padding: var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -198,14 +198,20 @@ body {
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-1);
 }
 
+.controls .button {
+  padding-inline: var(--space-1);
+}
+
 /* Status line (F8) */
+/* Reserve room for a two-line message on narrow screens, so the board
+   doesn't jump when "Computer is thinking" wraps. */
 .status {
-  min-block-size: 3.5rem;
+  min-block-size: 5.25rem;
 }
 
 .status__mode {
@@ -321,9 +327,9 @@ body {
 
 .scoreboard__item {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   align-items: center;
-  padding: var(--space-1);
+  padding: var(--space-1) 0.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
   text-align: center;
@@ -333,6 +339,8 @@ body {
   display: flex;
   flex-direction: column;
   font-size: var(--font-sm);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .scoreboard__mark {
@@ -340,9 +348,33 @@ body {
 }
 
 .scoreboard__value {
+  order: -1; /* number above its label, aligned across all three */
   margin: 0;
   font-size: var(--font-xl);
   font-weight: 700;
+}
+
+/* Wider screens: more room, larger title (mobile-first base above). */
+@media (min-width: 30rem) {
+  .app {
+    padding: var(--space-3);
+  }
+
+  .app-title {
+    font-size: var(--font-xl);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .board {
+    inline-size: min(100%, 22rem);
+  }
+
+  .status {
+    min-block-size: 3.75rem;
+  }
 }
 
 /* Confirmation dialog (F11) */
