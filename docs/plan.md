@@ -51,6 +51,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - `applyMove` returns the **same object reference** for an invalid move (occupied cell, out-of-range index, game over), so the UI can skip re-rendering; the click is silently ignored (decision 2026-12-10).
 - Tests (`tests/game.test.ts`): each of the 8 lines for X and for O. A full board with no line is a draw. A board that wins on the 9th move is a win, not a draw. Occupied, out-of-range and post-game moves return the identical state. Players alternate and X starts.
 - Satisfies: F1, F2, F3 (logic), F4 (logic), AC1, AC2, AC3.
+- Done 2026-12-10: also walks every reachable game (255,168, of which 46,080 draws) and checks invariants at each state. After the game ends, `current` stays as the player who made the last move.
 
 ### T4. Computer player: `src/logic/ai.ts`
 - `chooseMove(board, player, level, rng = Math.random)`. Its precondition is at least one empty cell, and it throws otherwise.
