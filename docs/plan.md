@@ -64,6 +64,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
   - AC6: over 1,000 seeded runs, Easy only ever returns empty indices. On a board where a winning move exists, Easy picks a non-winning cell at least once. Use a seeded PRNG (for example mulberry32 in the test helpers) so the test is deterministic, not flaky.
 - Medium and Easy are tested with the computer playing both X and O.
 - Satisfies: F6 (AI behavior), AC4, AC5, AC6.
+- Done 2026-12-10: Difficult never loses in all 569 games as O and all 73 games as X (counts pinned in inline snapshots). `chooseMove` also throws on a board that is already won. The seeded PRNG and a `board('X.O ...')` picture helper live in `tests/helpers.ts` for reuse in T7 and T8.
 
 ### T5. Design tokens, base styles, and contrast gate
 - `src/styles.css`: the six brand tokens for `:root[data-theme="light"]` and `[data-theme="dark"]`. Add the extra tokens the brand table lacks (see issues S1 to S3): `--on-accent`, `--focus`, `--cell-border` (or a stronger `--border`), and `--danger` if the confirm dialog needs it. Use the system font stack, the 14/16/20/28/40 type scale, 12px card and 8px button radii, an 8px spacing grid, and relative units.
