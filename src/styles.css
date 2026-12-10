@@ -103,6 +103,262 @@ body {
   line-height: 1.2;
 }
 
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.card {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.screen__heading {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+
+.screen__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-sm);
+}
+
+/* Mode and difficulty choices */
+.choice-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-block-size: var(--target-min);
+  padding: var(--space-2);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice__title {
+  font-weight: 600;
+}
+
+.choice__hint {
+  color: var(--muted);
+  font-size: var(--font-sm);
+}
+
+/* Buttons */
+.button {
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* Status line (F8) */
+.status {
+  min-block-size: 3.5rem;
+}
+
+.status__mode {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-sm);
+}
+
+.status__message {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+
+.thinking-dots span {
+  animation: thinking 1.2s infinite ease-in-out;
+}
+
+.thinking-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes thinking {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Board */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  inline-size: min(100%, 20rem);
+  margin-inline: auto;
+}
+
+.board[aria-busy='true'] .cell {
+  cursor: wait;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  padding: 0;
+  border: 2px solid var(--cell-border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cell--win {
+  border-color: var(--accent);
+}
+
+.mark {
+  inline-size: 70%;
+  block-size: 70%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linecap: round;
+  animation: mark-in 150ms ease-out;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.win-line {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 300;
+  animation: win-line-in 250ms ease-out;
+}
+
+@keyframes win-line-in {
+  from {
+    stroke-dashoffset: 300;
+  }
+}
+
+/* Scoreboard (F9) */
+.scoreboard__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.scoreboard__item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  text-align: center;
+}
+
+.scoreboard__item dt {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-sm);
+}
+
+.scoreboard__mark {
+  color: var(--muted);
+}
+
+.scoreboard__value {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: 700;
+}
+
+/* Motion: feedback animations stay under 300ms; all of it stops when the
+   user asks for reduced motion (N7). The thinking dots become static. */
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .win-line,
+  .thinking-dots span {
+    animation: none;
+  }
+
+  .thinking-dots span {
+    opacity: 1;
+  }
+}
+
 /* Theme toggle (F12): a labeled switch that shows On/Off. */
 .theme-toggle {
   display: inline-flex;

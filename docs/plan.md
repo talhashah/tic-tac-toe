@@ -101,6 +101,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - Motion: mark placement and win-line animation under 300ms, disabled under `prefers-reduced-motion`.
 - Tests (RTL + user-event, keyboard only, with no `click` calls): complete a Two Players game to a win, complete one Vs Computer game per difficulty with each starter, and toggle the theme. Assert the thinking text appears and clears, and that the scoreboard credits the right player. Assert the live region text after each move and at the result. Assert that occupied cells don't change on Enter or Space.
 - Satisfies: F1 to F8, F10 (UI), N2, N4, N5, N7, AC8, AC12.
+- Done 2026-12-10: status, score and cell text are pure functions in `src/logic/status.ts`, tested in Node. Only the message is in the live region; the mode sits beside it, so it isn't re-announced each move. Focus moves to each new screen's heading, but not on first load. Change mode goes straight back to the start screen until T9 adds the dialog. Test setup includes a `jest` shim, because React Testing Library only advances Jest's fake timers and otherwise hangs under Vitest's.
 
 ### T9. Change-mode confirmation (F11)
 - Use the native `<dialog>` with `showModal()`, which gives a focus trap and Escape to cancel. Title: "Change mode? This ends the current game and resets the score." Buttons: Cancel (initial focus) and Change mode. Focus returns to the trigger on cancel.
