@@ -37,6 +37,7 @@ export function GameScreen({ game, onChangeMode }: GameScreenProps) {
           New game
         </button>
         <button
+          id="change-mode"
           type="button"
           className="button button--secondary"
           onClick={onChangeMode}
