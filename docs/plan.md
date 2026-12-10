@@ -71,6 +71,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - `scripts/check-contrast.ts`: parses the token values **from `styles.css`** (single source of truth). It checks every foreground/background pair that is actually used: text 4.5:1, large text and UI boundaries 3:1. It writes a table to `docs/contrast.md` and exits non-zero on any failure. It runs in CI.
 - Fix the failing pairs found in section 4 (S1 to S3). Record the before and after values in the PR, and update `policies/brand-style` to v2 (and its `.claude/skills/` copy) in the same PR. Fixes: darken Light `--muted`, add `--on-accent`, `--cell-border` and `--focus`.
 - Satisfies: N3, N8, N9, AC11.
+- Done 2026-12-10: Light `--muted` #5F6E84, `--cell-border` #7D8BA1 / #626E90, `--on-accent` #FFFFFF / #0B1020, `--focus` = accent. `--danger` was not needed. 22 pairs pass; on the v1 values the script fails exactly S1 to S3. CI also fails if the committed `docs/contrast.md` is out of date. The script runs on Node's built-in TypeScript support, with no extra dependency.
 
 ### T6. Theme: `useTheme` + `ThemeToggle`
 - Light is the default. The hook reads `localStorage['ttt-theme']` inside try/catch, writes it **only** on toggle, and falls back to Light on any error or unexpected value. It sets `document.documentElement.dataset.theme`.

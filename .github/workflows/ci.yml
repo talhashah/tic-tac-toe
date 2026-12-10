@@ -45,6 +45,14 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Contrast (AC11, N3)
+        run: |
+          npm run check:contrast
+          git diff --exit-code docs/contrast.md || {
+            echo "::error::docs/contrast.md is out of date. Run npm run check:contrast and commit it."
+            exit 1
+          }
+
       - name: Forbidden patterns (AC9, N1, N10, N11)
         run: npm run check:forbidden
 
