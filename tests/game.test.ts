@@ -167,39 +167,47 @@ describe('helpers', () => {
 });
 
 describe('every reachable game', () => {
-  // Walks the full game tree through applyMove and checks invariants at every state.
+  // Walks the full game tree through applyMove and checks invariants at every
+  // state. Problems are collected and asserted once: ~550k states is too many
+  // for per-state expect() calls on slow CI runners.
   it('stops at the first win, ends in a draw only when full, and keeps counts legal', () => {
-    let finished = 0;
+    const problems: string[] = [];
     let wins = 0;
     let draws = 0;
 
     const visit = (game: GameState) => {
+      const where = game.board.map((c) => c ?? '.').join('');
       const x = game.board.filter((c) => c === 'X').length;
       const o = game.board.filter((c) => c === 'O').length;
-      expect(x - o === 0 || x - o === 1).toBe(true);
+      if (x - o !== 0 && x - o !== 1) problems.push(`${where}: bad counts`);
 
       const win = findWinner(game.board);
       if (game.status === 'won') {
-        expect(win?.winner).toBe(game.winner);
-        finished++;
+        if (win?.winner !== game.winner) problems.push(`${where}: winner`);
         wins++;
         return;
       }
-      expect(win).toBeNull();
+      if (win) problems.push(`${where}: line on board but not won`);
       if (game.status === 'draw') {
-        expect(emptyCells(game.board)).toEqual([]);
-        finished++;
+        if (emptyCells(game.board).length > 0) {
+          problems.push(`${where}: draw with empty cells`);
+        }
         draws++;
         return;
       }
-      expect(game.current).toBe(x === o ? 'X' : 'O');
-      for (const move of emptyCells(game.board)) visit(applyMove(game, move));
+      if (game.current !== (x === o ? 'X' : 'O')) {
+        problems.push(`${where}: wrong player to move`);
+      }
+      for (const move of emptyCells(game.board)) {
+        visit(applyMove(game, move));
+      }
     };
 
     visit(createGame());
+    expect(problems.slice(0, 10)).toEqual([]);
     // Known totals for tic-tac-toe: 255,168 possible games, 46,080 of them draws.
-    expect(finished).toBe(255_168);
+    expect(wins + draws).toBe(255_168);
     expect(draws).toBe(46_080);
     expect(wins).toBe(209_088);
-  });
+  }, 30_000);
 });
