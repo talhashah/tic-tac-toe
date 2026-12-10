@@ -54,19 +54,22 @@ Policies applied (copies in `policies/`): `brand-style` v2 (colour fixes from v4
 ### Stack and hosting (per `tech-stack` v1)
 React and TypeScript (strict), built with Vite, npm, tested with Vitest (plus React Testing Library for the UI flow) and Playwright (dev dependency only, Chromium) for browser checks that jsdom cannot do, linted with ESLint and Prettier. Plain CSS with custom properties for theming. No backend: the intent rules out networking, so FastAPI is not used here (deviation from nothing; the skill says not to add a backend to a client-only feature). Hosting on GitHub Pages, deployed from a GitHub Actions build of `dist/`. CI uses a least-privilege `permissions:` block and pinned actions.
 
-### Layout
+### Layout (as built, v4.1)
 ```
-index.html  vite.config.ts  tsconfig.json  package.json  package-lock.json
+index.html  vite.config.ts  playwright.config.ts  tsconfig.json  eslint.config.js  package.json  package-lock.json  .nvmrc
 src/
-  logic/  game.ts  ai.ts            # framework-free
-  components/  App.tsx  StartScreen.tsx  Board.tsx  Cell.tsx  Scoreboard.tsx  ThemeToggle.tsx
+  logic/  game.ts  ai.ts  session.ts  status.ts      # framework-free (N13)
+  components/  App.tsx  StartScreen.tsx  GameScreen.tsx  Board.tsx  Mark.tsx
+               StatusLine.tsx  Scoreboard.tsx  ConfirmDialog.tsx  ThemeToggle.tsx
   hooks/  useTheme.ts  useGame.ts
-  styles.css  main.tsx
-tests/ game.test.ts  ai.test.ts  app.test.tsx
-e2e/   smoke.spec.ts                 # Playwright, against the production build
-docs/ intent.md  spec.md  plan.md (Build)
-policies/  brand-style  security-baseline  ux-standards  tech-stack
-CLAUDE.md (Build)   .github/workflows/ (Test, Deploy)
+  theme.ts  styles.css  main.tsx
+public/  theme-init.js  favicon.svg
+scripts/  check-contrast.ts  check-forbidden.sh  check-policy-sync.sh
+tests/  game  ai  session  status  useGame  app  confirm  theme (*.test.ts[x]), helpers.ts, setup.ts
+e2e/  smoke.spec.ts  helpers.ts                    # Playwright (Chromium)
+docs/  intent.md  spec.md  plan.md  contrast.md  release-review.md
+policies/  .claude/skills/   (identical copies)
+CLAUDE.md   .github/workflows/ ci.yml  deploy.yml   .github/dependabot.yml
 ```
 
 ### Data model (TypeScript)
@@ -122,3 +125,4 @@ Theme is applied with a `data-theme` attribute on the root element. Centered car
 
 ## 6. Change log
 - **v4 (2026-12-10, from Plan review):** random starter in Vs Computer with starter playing X (F6, F7); status shows mark and thinking state (F8); Player 1 / Player 2 scoreboard counted by player (F9); thinking indicator (F13, AC14, N7 clarified); Difficult tested in both seatings (AC5); random-start AC13; waiver W2 for silent ignore (F2, F4); Playwright added as dev dependency; `Level` value `'hard'` renamed `'difficult'`; brand tokens moved to `brand-style` v2 with contrast fixes. Details and reasons: `docs/plan.md` sections 4 to 6.
+- **v4.1 (2026-12-10, release review, documentation only):** section 2 Layout updated to the as-built file structure. No requirement changes.
