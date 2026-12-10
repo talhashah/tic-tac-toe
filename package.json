@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:forbidden": "bash scripts/check-forbidden.sh",
-    "check:policy-sync": "bash scripts/check-policy-sync.sh"
+    "check:policy-sync": "bash scripts/check-policy-sync.sh",
+    "check:contrast": "node scripts/check-contrast.ts"
   },
   "dependencies": {
     "react": "19.3.1",

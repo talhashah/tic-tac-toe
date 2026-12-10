@@ -1,5 +1,55 @@
-/* Design tokens and themes arrive in task T5. Colours only via tokens (N8). */
+/*
+ * Design tokens (brand-style v2). Colours are used only through these
+ * custom properties (spec N8). scripts/check-contrast.ts reads the hex
+ * values from this file, so keep every colour token as a 6-digit hex.
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #5f6e84;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --border: #e2e8f0;
+  --cell-border: #7d8ba1;
+  --focus: #4f46e5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #151b2e;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #818cf8;
+  --on-accent: #0b1020;
+  --border: #2a3350;
+  --cell-border: #626e90;
+  --focus: #818cf8;
+}
+
+/* Non-colour tokens: 8px spacing grid, type scale, radii (brand-style). */
 :root {
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+
+  --font-sm: 0.875rem; /* 14px */
+  --font-md: 1rem; /* 16px, body minimum */
+  --font-lg: 1.25rem; /* 20px */
+  --font-xl: 1.75rem; /* 28px */
+  --font-2xl: 2.5rem; /* 40px */
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --focus-ring: 3px solid var(--focus);
+  --target-min: 2.75rem; /* 44px touch target (N6) */
+
   font-family:
     system-ui,
     -apple-system,
@@ -20,4 +70,13 @@
 
 body {
   margin: 0;
+  min-block-size: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-md);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
 }
