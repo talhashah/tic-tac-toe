@@ -22,6 +22,7 @@ Node is managed with nvm and pinned in `.nvmrc`. If `node` isn't found, run `sou
 | `npm run preview` | Serve `dist/` at `/tic-tac-toe/` |
 | `npm run check:forbidden` | No `innerHTML`/`eval`/inline handlers/external URLs in source or `dist/` (run after build) |
 | `npm run check:policy-sync` | `.claude/skills/` matches `policies/` |
+| `npm run test:e2e` | Playwright browser tests (Chromium) against a production build; `E2E_BASE_URL=<url>` tests a deployed site instead. First time: `npx playwright install chromium` |
 | `npm run check:contrast` | WCAG contrast of every token pair in both themes; rewrites `docs/contrast.md` (commit it) |
 
 Run all four gates before opening a PR. CI (`.github/workflows/ci.yml`) runs them plus the checks above and `npm audit`. `main` is protected: every change goes through a PR, and the CI `verify` job must pass.
@@ -37,7 +38,7 @@ CI pins every action to a full commit SHA with the tag in a comment. Keep that f
 - No network requests, third-party hosts, web fonts or analytics (N1, N9).
 - Colours only through the CSS custom properties in `src/styles.css` (N8, brand-style v2). Keep colour tokens as 6-digit hex. When you pair two tokens in a new way, add the pair to `PAIRS` in `scripts/check-contrast.ts`. `--border` is decorative; control boundaries use `--cell-border`. The one exception is `public/favicon.svg`, which can't read CSS variables and hard-codes the Light accent.
 - The only storage key is `ttt-theme`, written only when the user toggles the theme (N12). Storage code lives in `src/theme.ts`. `public/theme-init.js` repeats the read logic so the theme applies before first paint; change both together. The build warns that `theme-init.js` "can't be bundled without type=module": that is expected, because it must stay a plain blocking script.
-- Tests live in `tests/`. Logic tests run in Node. UI tests start with `// @vitest-environment jsdom`.
+- Unit tests live in `tests/`. Logic tests run in Node. UI tests start with `// @vitest-environment jsdom`. jsdom has no real `<dialog>` modality, layout or network: anything that depends on those belongs in `e2e/` (Playwright).
 - Vite `base` is `/tic-tac-toe/` for GitHub Pages. Don't hard-code root-relative asset paths in code.
 
 ## Versions (current stable at project start, 2026-12-10)
@@ -60,4 +61,4 @@ CI pins every action to a full commit SHA with the tag in a comment. Keep that f
 | globals, @types/* | see `package.json` | |
 
 `eslint-plugin-react` is intentionally absent: its latest release doesn't support ESLint 10. Its `no-danger` check is covered by a `no-restricted-syntax` rule in `eslint.config.js`.
-Playwright is added in task T11.
+Playwright (`@playwright/test` 1.65.2, Chromium only) is a dev dependency for `e2e/`.

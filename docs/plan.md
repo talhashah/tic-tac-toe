@@ -130,6 +130,7 @@ jsdom cannot measure layout, see real network traffic, or check console errors i
 - Thinking indicator: visible while the computer thinks; with `reducedMotion: 'reduce'` emulated, no running CSS animations.
 - Optional: `@axe-core/playwright` (dev only) on both screens in both themes for extra a11y coverage.
 - Upload the Playwright HTML report as a CI artifact when the job fails.
+- Done 2026-12-10: 9 tests in `e2e/smoke.spec.ts`, stable over 10 repeats, plus a CI `e2e` job after `verify`. **Found a real bug the jsdom tests couldn't:** after Cancel or Escape, focus didn't return to Change mode. The app moved focus while the modal dialog was still open, and an open modal makes the page behind it inert. Fixed by closing the dialog before calling the handler. The test that computer-first games are playable by keyboard starts the computer by pressing New game until the coin flip picks it, because `Math.random` is also called before the coin flip. Planted bugs (old dialog code, an external image, animations under reduced motion) each fail a test.
 
 ### T12. Deploy workflow and first release
 - `.github/workflows/deploy.yml` (see section 2). The first deploy happens from `main` after the T11 PR merges.

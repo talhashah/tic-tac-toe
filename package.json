@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "check:forbidden": "bash scripts/check-forbidden.sh",
     "check:policy-sync": "bash scripts/check-policy-sync.sh",
-    "check:contrast": "node scripts/check-contrast.ts"
+    "check:contrast": "node scripts/check-contrast.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
