@@ -20,8 +20,12 @@ Node is managed with nvm and pinned in `.nvmrc`. If `node` isn't found, run `sou
 | `npm test` | CI gate 3: Vitest, once |
 | `npm run build` | CI gate 4: production build to `dist/` |
 | `npm run preview` | Serve `dist/` at `/tic-tac-toe/` |
+| `npm run check:forbidden` | No `innerHTML`/`eval`/inline handlers/external URLs in source or `dist/` (run after build) |
+| `npm run check:policy-sync` | `.claude/skills/` matches `policies/` |
 
-Run all four gates before opening a PR. `main` is protected: every change goes through a PR.
+Run all four gates before opening a PR. CI (`.github/workflows/ci.yml`) runs them plus the checks above and `npm audit`. `main` is protected: every change goes through a PR, and the CI `verify` job must pass.
+
+CI pins every action to a full commit SHA with the tag in a comment. Keep that form when updating; Dependabot opens the update PRs.
 
 ## Rules that are easy to break
 
