@@ -1,7 +1,7 @@
 # Plan: Tic-Tac-Toe
 
 Source: `docs/spec.md` (accepted 2026-12-10), `docs/intent.md`, policy skills v1 (`policies/`, mirrored in `.claude/skills/` on branch `chore/project-skills`).
-Status: ACCEPTED by Talha (2026-12-10).
+Status: ACCEPTED by Talha (2026-12-10). COMPLETE: v1.0.0 released 2026-12-10, see `docs/release-review.md`.
 Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright added for browser tests; the computer shows an animated "thinking" indicator; Vs Computer picks the starter at random each game and the starter plays X; scoreboard labels are Player 1 / Player 2 / Draws. These are applied in spec v4, see section 6.
 
 ## 0. How to read this plan
@@ -136,13 +136,14 @@ jsdom cannot measure layout, see real network traffic, or check console errors i
 - `.github/workflows/deploy.yml` (see section 2). The first deploy happens from `main` after the T11 PR merges.
 - README: add the live URL, how to run locally, and links to the docs.
 - Post-deploy check: the `smoke` job in `deploy.yml` runs the T11 browser tests against the live URL (`E2E_BASE_URL`) after every deploy.
-- Done 2026-12-10: `ci.yml` no longer runs on push to `main`, because `deploy.yml` calls it on the merged commit.
+- Done 2026-12-10: `ci.yml` no longer runs on push to `main`, because `deploy.yml` calls it on the merged commit. First deploy approved and live 2026-12-10.
 
 ### T13. Release review (Maintain hand-off)
 - Run each policy's review checklist against the final code and record the results in the PR.
 - Make sure the spec, `docs/contrast.md` and `CLAUDE.md` all reflect what shipped.
 - Tag `v1.0.0`.
 - Record the follow-up items: brand-style v2 tokens, plus the CSP revisit trigger from waiver W1.
+- Done 2026-12-10: `docs/release-review.md` records AC evidence, the policy checklists, deviations, known limitations and follow-ups. Spec layout updated to as-built (v4.1). The first deploy (run 48639241135) passed every job, including 9/9 browser tests against the live site.
 
 ## 2. CI and deploy setup
 
