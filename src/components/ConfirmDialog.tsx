@@ -23,6 +23,14 @@ export function ConfirmDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
+  // Close the native dialog before telling the parent. While a modal dialog
+  // is open the rest of the page is inert, so the parent couldn't move focus
+  // back to the page (found by the browser tests in T11).
+  const closeThen = (handler: () => void) => () => {
+    dialogRef.current?.close();
+    handler();
+  };
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -40,9 +48,9 @@ export function ConfirmDialog({
       aria-labelledby="dialog-title"
       aria-describedby="dialog-message"
       onCancel={(event) => {
-        // Escape: let React state close the dialog, not the browser.
+        // Escape: close it ourselves so React state stays in step.
         event.preventDefault();
-        onCancel();
+        closeThen(onCancel)();
       }}
     >
       <h2 id="dialog-title" className="dialog__title">
@@ -56,14 +64,14 @@ export function ConfirmDialog({
           ref={cancelRef}
           type="button"
           className="button button--secondary"
-          onClick={onCancel}
+          onClick={closeThen(onCancel)}
         >
           Cancel
         </button>
         <button
           type="button"
           className="button button--primary"
-          onClick={onConfirm}
+          onClick={closeThen(onConfirm)}
         >
           {confirmLabel}
         </button>
