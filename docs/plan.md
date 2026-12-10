@@ -44,6 +44,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - `scripts/check-policy-sync.sh`: fails if any file under `.claude/skills/` differs from its counterpart in `policies/` (Q6).
 - `scripts/check-forbidden.sh`: fails if `src/` or `index.html` contains `innerHTML`, `dangerouslySetInnerHTML`, `eval(`, `new Function`, or inline `on*=` HTML attributes. It also fails if `src/`, `index.html` or `dist/` contains any `http(s)://` URL that is not on an allowlist (for example the SVG xmlns).
 - Satisfies: N14 (four gates), N10 (audit), AC9 (the grep part), N11 (static part).
+- Done 2026-12-10: also adds `check-policy-sync.sh` and `.github/dependabot.yml`. The URL check allows `www.w3.org` XML namespaces and `react.dev/errors/` links in React's error text; neither is fetched.
 
 ### T3. Game rules: `src/logic/game.ts`
 - Write the `GameState`, `applyMove`, `createGame`, `WIN_LINES` (8 lines), and `emptyCells` helper, with no React or DOM imports.
