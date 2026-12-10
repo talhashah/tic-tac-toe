@@ -89,6 +89,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - "Game in progress" (for F11) means `status === 'playing'` and at least one move has been made.
 - Tests use fake timers and a seeded `rng`, and cover: both starter outcomes (the human gets X when starting, and the computer gets X and moves first otherwise), score credited to the right player when marks swap, New game vs Change mode, no stale computer move after New game mid-think, board locked during thinking, and the computer never moving in Two Players.
 - Satisfies: F5, F6, F7, F9, F10, F11 (the logic part).
+- Done 2026-12-10: the session rules are a pure reducer in `src/logic/session.ts`, tested in Node, and `useGame` only adds the timer and randomness. `thinking` is derived (game in play and it's the computer's mark to move), not stored. Stale computer moves are blocked twice: by effect cleanup and by a `gameId` check in the reducer. The thinking delay is 600–900ms and is kept under reduced motion; only the animation stops (T8).
 
 ### T8. UI components
 - `StartScreen`: two mode buttons, then a difficulty step with Easy, Medium and Difficult and a Back option. Focus moves to the step heading when the step changes.
