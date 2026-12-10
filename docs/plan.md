@@ -109,6 +109,7 @@ Decisions (Talha, 2026-12-10): all questions in section 5 resolved. Playwright a
 - jsdom does not fully implement `<dialog>`, so either polyfill `showModal` in test setup or cover this in the T11 browser tests.
 - Tests: no dialog on a fresh game with a zero score. Dialog shown mid-game. Dialog shown with a non-zero score after the game ends. Cancel keeps everything. Confirm resets the score and goes to the start screen.
 - Satisfies: F11.
+- Done 2026-12-10: the dialog is rendered only while open, with its open state held in React. Escape is routed through `onCancel` so state and the DOM stay in step. `tests/setup.ts` stands in for `showModal`/`close`/Escape in jsdom. The real focus trap and inert background are checked in T11. The computer's pending move still lands while the dialog is open; this is harmless, and Cancel returns you to the up-to-date board.
 
 ### T10. Responsive layout and touch targets
 - Mobile-first CSS. The card width is `min(100%, …)`. Board cells use `aspect-ratio: 1` with a minimum of 44px. All controls have `min-block-size` and `min-inline-size` of 44px.
