@@ -31,7 +31,7 @@ CI pins every action to a full commit SHA with the tag in a comment. Keep that f
 ## Rules that are easy to break
 
 - `src/logic/` is framework-free TypeScript: no React, no DOM, no `window`/`document`/`localStorage`. ESLint enforces this (spec N13).
-- React components render state and dispatch moves; they contain no game rules.
+- React components render state and dispatch moves; they contain no game rules. Game rules are in `src/logic/game.ts`, the computer player in `src/logic/ai.ts`, and session rules (modes, starter, score, F11 confirm) in `src/logic/session.ts`. `src/hooks/useGame.ts` adds only timing and randomness; pass `rng` in tests.
 - Never use `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `dangerouslySetInnerHTML`, `eval` or `new Function`. ESLint enforces this (N10, N11).
 - Runtime dependencies are only `react` and `react-dom` (N10). Everything else is a dev dependency. Versions are exact (`.npmrc` has `save-exact=true`).
 - No network requests, third-party hosts, web fonts or analytics (N1, N9).
