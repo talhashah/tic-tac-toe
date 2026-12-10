@@ -1,9 +1,9 @@
 name: CI
 
+# Runs on every PR. On main, deploy.yml calls this workflow, so the merged
+# commit is checked again before anything is published.
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_call:
 
 permissions:
